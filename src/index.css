@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Kanit", sans-serif;
+  
+  --color-primary-dark: #0C0C0C;
+  --color-primary-light: #D7E2EA;
+  --color-text-gradient-start: #646973;
+  --color-text-gradient-end: #BBCCD7;
+}
+
+@layer base {
+  html, body, #root, .main-wrapper {
+    background-color: var(--color-primary-dark);
+    color: var(--color-primary-light);
+    font-family: var(--font-sans);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *, *::before, *::after {
+    box-sizing: inherit;
+  }
+}
+
+@layer utilities {
+  .hero-heading {
+    background: linear-gradient(180deg, var(--color-text-gradient-start) 0%, var(--color-text-gradient-end) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+}
